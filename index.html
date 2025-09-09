@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DSA Tracker Entry Form</title>
+</head>
+<body>
+    <h1>Add a DSA Question</h1>
+    <form id="dsaForm">
+        <input type="date" name="date" required><br>
+        <input type="text" name="timeSlot" placeholder="Time Slot" required><br>
+        <input type="text" name="questionName" placeholder="Question Name" required><br>
+        <input type="text" name="topic" placeholder="Topic" required><br>
+        <input type="text" name="difficulty" placeholder="Difficulty" required><br>
+        <input type="url" name="link" placeholder="Link" required><br>
+        <input type="text" name="streakFlag" placeholder="Streak Flag"><br>
+        <input type="text" name="status" placeholder="Status"><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('dsaForm');
+        const webAppUrl = 'https://script.google.com/macros/s/AKfycbw3o2OSLfAYK0w1jZYKxN-_VYQGCjgoT-E1Sk4u9AYhO4S2-WnCoyJgii7XISom3ph-/exec'; // Replace this with your Web App URL
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const params = new URLSearchParams(formData).toString();
+
+            fetch(webAppUrl + '?' + params, {
+                method: 'POST'
+            })
+            .then(response => response.text())
+            .then(data => {
+                alert('DSA Question Added Successfully!');
+                form.reset();
+            })
+            .catch(err => alert('Error: ' + err));
+        });
+    </script>
+</body>
+</html>
