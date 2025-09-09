@@ -19,15 +19,15 @@
 
     <script>
         const form = document.getElementById('dsaForm');
-        const webAppUrl = 'https://script.google.com/macros/s/AKfycbw3o2OSLfAYK0w1jZYKxN-_VYQGCjgoT-E1Sk4u9AYhO4S2-WnCoyJgii7XISom3ph-/exec'; // Replace this with your Web App URL
+        const webAppUrl = 'https://script.google.com/macros/s/AKfycbw3o2OSLfAYK0w1jZYKxN-_VYQGCjgoT-E1Sk4u9AYhO4S2-WnCoyJgii7XISom3ph-/exec';
 
         form.addEventListener('submit', e => {
             e.preventDefault();
             const formData = new FormData(form);
-            const params = new URLSearchParams(formData).toString();
 
-            fetch(webAppUrl + '?' + params, {
-                method: 'POST'
+            fetch(webAppUrl, {
+                method: 'POST',
+                body: new URLSearchParams(formData)
             })
             .then(response => response.text())
             .then(data => {
